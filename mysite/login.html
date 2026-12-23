@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>My Shop</title></head>
+<body style="font-family:Arial; text-align:center">
+  <h2>My Shop</h2>
+  <p>Demo only. Do not use a real password.</p>
+  <input id="user" placeholder="Username"><br><br>
+  <input id="pass" type="password" placeholder="Password"><br><br>
+  <button id="signup">Sign up</button>
+  <button id="login">Login</button>
+  <p id="msg"></p>
+<script>
+const $ = id => document.getElementById(id);
+const show = text => $("msg").textContent = text;
+
+$("signup").onclick = () => {
+  const u = $("user").value.trim(), p = $("pass").value;
+  if (!u || !p) return show("Enter username and password");
+  if (localStorage.getItem("user_" + u) !== null)
+    return show("Username already exists");
+  localStorage.setItem("user_" + u, p);
+  show("Account created");
+};
+
+$("login").onclick = () => {
+  const u = $("user").value.trim(), p = $("pass").value;
+  if (!u || !p) return show("Enter username and password");
+  if (localStorage.getItem("user_" + u) === p) show("Welcome " + u);
+  else show("Wrong username or password");
+};
+</script>
+</body>
+</html>
